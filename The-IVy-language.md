@@ -522,20 +522,20 @@ with a test for zero:
 
     module counter(t) = {
 
-	individual val : t
-	init t = 0
+        individual val : t
+        init val = 0
 
-	action up = {
-	    val := val + 1
-	}
+        action up = {
+            val := val + 1
+        }
 
-	action down = {
-	    val := val - 1
-	}
+        action down = {
+            val := val - 1
+        }
 
-	action is_zero returns(z : bool) = {
-	    z := (val = 0)
-	}
+        action is_zero returns(z : bool) = {
+            z := (val = 0)
+        }
     }
 
 This module takes a single parameter `t` which is the type of the
@@ -553,8 +553,8 @@ axioms, conjectures, instances and modules. As an example, here is a
 module representing a theory or partial orders:
 
     module po(t,lt) = {
-	axiom lt(X:t,Y) & lt(Y,Z) -> lt(X,Z)
-	axiom ~(lt(X:t,Y) & lt(Y,X))
+        axiom lt(X:t,Y) & lt(Y,Z) -> lt(X,Z)
+        axiom ~(lt(X:t,Y) & lt(Y,X))
     }
 
 This module takes a type `t` and a relation `lt` over `t`. It provides
